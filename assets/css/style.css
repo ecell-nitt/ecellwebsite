@@ -56,6 +56,8 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
 }
 
+
+
 /*--------------------------------------------------------------
 # Preloader
 --------------------------------------------------------------*/
@@ -428,10 +430,23 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
 }
 
+#hero .container .presents{
+
+  text-align: center;
+  width: 100%;
+  color: #ce2020;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 1000px;
+  margin-bottom: 50px;
+  font-family: "Montserrat", sans-serif;
+}
+
 #hero .container {
   position: relative;
   padding-top: 74px;
   text-align: center;
+  /* margin-top: 30px; */
 }
 
 #hero h1 {
@@ -937,6 +952,15 @@ section {
 .portfolio-details .portfolio-description p {
   padding: 0;
 }
+
+.swiper-slide p{
+
+  font-size: 15px;
+  margin-top: 40px;
+  font-weight: 700;
+
+}
+
 
 /*--------------------------------------------------------------
 # Counts
