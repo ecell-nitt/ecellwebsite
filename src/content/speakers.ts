@@ -4,7 +4,7 @@ function speaker(name: string, role: string, event: string, image: keyof typeof 
   x: number, y: number, size: number) {
   const [width, height] = posters[image];
   return { name, role, event, portrait: {
-    backgroundImage: `url(/images/speakers/${image}.png)`,
+    backgroundImage: `url(/images/speakers/${image}.webp)`,
     backgroundSize: `${100 * width / size}% auto`,
     backgroundPosition: `${100 * x / (width - size)}% ${100 * y / (height - size)}%`,
   }};

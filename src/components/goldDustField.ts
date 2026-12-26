@@ -74,7 +74,7 @@ export function createGoldDust(canvas: HTMLCanvasElement, { reducedMotion }: Opt
     const nav = navigator as Navigator & { deviceMemory?: number };
     const weak = (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4;
     // dense on large screens, lighter on phones and low-powered devices
-    n = Math.round(Math.min(650, (w * h) / (w < 768 ? 2600 : 1900)) * (weak ? 0.6 : 1));
+    n = Math.round(Math.min(280, (w * h) / (w < 768 ? 4200 : 3200)) * (weak ? 0.6 : 1));
     X = new Float32Array(n); Y = new Float32Array(n); VX = new Float32Array(n); VY = new Float32Array(n);
     DX = new Float32Array(n); DY = new Float32Array(n); S = new Float32Array(n); A = new Float32Array(n);
     PH = new Float32Array(n); SP = new Float32Array(n); ROT = new Float32Array(n); SPIN = new Float32Array(n);
@@ -227,7 +227,7 @@ export function createGoldDust(canvas: HTMLCanvasElement, { reducedMotion }: Opt
   let last = performance.now();
   const frame = (now: number) => {
     // Slow drift needs fewer updates than input. The entrance covers the field.
-    if (document.documentElement.dataset.rise ||
+    if (document.hidden || document.documentElement.dataset.rise ||
         now - last < 1000 / 30 - 1) {
       raf = requestAnimationFrame(frame);
       return;

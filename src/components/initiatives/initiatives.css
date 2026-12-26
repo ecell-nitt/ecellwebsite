@@ -29,7 +29,7 @@
   mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
 }
 .universe button {
-  cursor: pointer;
+  cursor: inherit;
 }
 .universe h2 {
   display: flex;
@@ -316,14 +316,14 @@
   background: #f5cd84;
 }
 .initiative-swipes[data-dragging] {
-  cursor: grabbing;
+  cursor: inheritbing;
 }
 .initiative-swipes {
   position: relative;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  cursor: grab;
+  cursor: inherit;
   padding-inline: 6%;
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   transition: height 0.25s ease;
@@ -401,4 +401,175 @@
   .solar-controls button {
     display: none;
   }
+}
+
+.initiative-detail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.initiative-detail-bar .initiative-back {
+  margin: 0;
+}
+.initiative-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.initiative-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid #d5ad5b66;
+  background: #141008;
+  color: #f3cc88;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.initiative-nav button:hover,
+.initiative-nav button:focus-visible {
+  border-color: #f3cc88;
+  background: #22190e;
+  transform: translateY(-1px);
+}
+.initiative-counter {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #c5aa7c;
+  min-width: 4.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+/* === UNIFORM INITIATIVE SIZING (DESKTOP + MOBILE) === */
+.initiative-detail {
+  padding: clamp(1rem, 3vw, 3rem) 6vw clamp(2rem, 4vw, 4rem);
+}
+.initiative-detail-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  max-width: 82rem;
+  margin: 0 auto;
+}
+.initiative-detail-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 62svh;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.initiative-detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.initiative-detail-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.initiative-detail-copy h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 2.5vw, 2.4rem);
+  line-height: 1.1;
+}
+.initiative-detail-copy p,
+.initiative-detail-copy li {
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.7;
+}
+.initiative-detail-copy ul {
+  margin: 0.85rem 0 0;
+}
+.initiative-detail-copy p + p,
+.initiative-detail-copy ul + p {
+  margin-top: 0.85rem;
+}
+
+/* Mobile swipe cards: identical photo ratio & balanced text */
+.initiative-card-photo {
+  aspect-ratio: 4 / 3;
+}
+.initiative-card-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+.initiative-card-copy {
+  padding: 1.25rem 1.35rem 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+.initiative-card-copy h3 {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+@media (max-width: 900px) {
+  .initiative-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .initiative-detail-photo {
+    max-height: 48svh;
+  }
+}
+
+
+/* === STRICT UNIFORM MOBILE CARDS (LOCKED HEIGHT & IMAGE) === */
+.mobile-initiatives .initiative-swipes article {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 27.5rem !important;
+  min-height: 27.5rem !important;
+  max-height: 27.5rem !important;
+  overflow: hidden !important;
+}
+.mobile-initiatives .initiative-card-photo {
+  width: 100% !important;
+  height: 13.5rem !important;
+  min-height: 13.5rem !important;
+  max-height: 13.5rem !important;
+  flex: 0 0 13.5rem !important;
+  overflow: hidden !important;
+  mask-image: linear-gradient(to bottom, black 82%, transparent) !important;
+}
+.mobile-initiatives .initiative-card-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+.mobile-initiatives .initiative-card-copy {
+  flex: 1 1 auto !important;
+  padding: 1rem 1.25rem 1.25rem !important;
+  overflow: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+}
+.mobile-initiatives .initiative-swipes article,
+.mobile-initiatives .initiative-card-photo,
+.mobile-initiatives .initiative-card-copy * {
+  touch-action: pan-y pinch-zoom !important;
+}
+.mobile-initiatives .initiative-card-copy h3 {
+  font-size: 1.3rem !important;
+  line-height: 1.15 !important;
+  margin: 0 0 0.5rem !important;
+}
+.mobile-initiatives .initiative-card-copy p {
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+  margin-top: 0.55rem !important;
 }

@@ -50,7 +50,7 @@ function rupeeGeometry(depth: number, bevel: number) {
     bevelThickness: bevel,
     bevelSize: bevel * 0.6,
     bevelSegments: 2,
-    curveSegments: 12,
+    curveSegments: 8,
   });
   g.translate(0, 0, -depth / 2);
   return g;
@@ -63,7 +63,7 @@ function coinGeometry() {
     [0, -0.06], [0.78, -0.06], [0.83, -0.095], [0.95, -0.095], [1, -0.07],
     [1, 0.07], [0.95, 0.095], [0.83, 0.095], [0.78, 0.06], [0, 0.06],
   ].map(([x, y]) => new THREE.Vector2(x, y));
-  const body = new THREE.LatheGeometry(profile, 80).toNonIndexed();
+  const body = new THREE.LatheGeometry(profile, 48).toNonIndexed();
   body.deleteAttribute("uv");
 
   const faces = [1, -1].map((side) => {
@@ -141,7 +141,7 @@ function streamCurve(aspect: number) {
 export function createCapitalScene(canvas: HTMLCanvasElement, { reducedMotion, entrance }: Options) {
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
   } catch {
     return null; // no WebGL: caller shows the CSS fallback
   }
@@ -164,7 +164,7 @@ export function createCapitalScene(canvas: HTMLCanvasElement, { reducedMotion, e
   camera.position.set(0, 0, 10);
 
   const material = goldMaterial();
-  const counts = { coins: lanes.length + 21, rupees: 6, dust: mobile ? 140 : 260 };
+  const counts = { coins: lanes.length + 21, rupees: 6, dust: mobile ? 70 : 120 };
   const coinGeo = coinGeometry();
   const rupeeGeo = rupeeGeometry(0.14, 0.035);
   const coins = new THREE.InstancedMesh(coinGeo, material, counts.coins);
@@ -231,7 +231,7 @@ export function createCapitalScene(canvas: HTMLCanvasElement, { reducedMotion, e
     mobile = w <= 960;
     gutterRatio = Math.min(80 / w, 0.05);
     if (mobile && !entrance?.active) return;
-    const ratio = Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.15, Math.sqrt(1400000 / (w * h)));
+    const ratio = Math.min(window.devicePixelRatio, 1.0, Math.sqrt(1400000 / (w * h)));
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;

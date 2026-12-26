@@ -21,9 +21,9 @@ export function createSystem(
   onLoss: () => void,
 ) {
   const canvas = stage.querySelector("canvas")!;
-  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: false });
   if (!context) return;
-  const renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+  const renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: false });
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
   const scene = new T.Scene();
@@ -148,7 +148,7 @@ export function createSystem(
     camera.aspect = width / height;
     baseFov = camera.fov = (2 * Math.atan(height / (2 * scale * config.distance))) / rad;
     camera.updateProjectionMatrix();
-    ratio = Math.min(window.devicePixelRatio, 1.25, Math.sqrt(1250000 / (width * height)));
+    ratio = Math.min(window.devicePixelRatio, 1.0, Math.sqrt(1000000 / (width * height)));
     if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     if (canvas.width !== Math.floor(width * ratio) || canvas.height !== Math.floor(height * ratio)) {
       renderer.setSize(width, height, false);

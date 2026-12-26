@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -187,7 +187,6 @@ export default function Initiatives() {
     () => matchMedia(cardQuery).matches,
     () => false,
   );
-  // The site header and background animation retain this anchor across resizes.
   return <div id="events">{mobile ? <SwipeCards /> : <OrbitalInitiatives />}</div>;
 }
 
@@ -247,8 +246,6 @@ function OrbitalInitiatives() {
       setReturning(false);
       requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
     }
-    // Warm a single desktop orbit frame alongside the hero. Mobile swaps
-    // out this server-rendered component during hydration and needs no WebGL here.
     if (!matchMedia(cardQuery).matches) void load();
     return () => {
       disposed = true;
@@ -271,6 +268,13 @@ function OrbitalInitiatives() {
       setDetail(true);
       requestAnimationFrame(() => back.current?.focus({ preventScroll: true }));
     }
+  }
+  function step(delta: number) {
+    if (index < 0) return;
+    const next = (index + delta + initiatives.length) % initiatives.length;
+    play.current.selected = next;
+    setIndex(next);
+    section.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }
   function close() {
     const s = play.current;
@@ -300,6 +304,8 @@ function OrbitalInitiatives() {
       tabIndex={-1}
       onKeyDown={(event) => {
         if (event.key === "Escape") close();
+        if (detail && event.key === "ArrowRight") step(1);
+        if (detail && event.key === "ArrowLeft") step(-1);
       }}
     >
       <h2 id="events-title">Initiatives</h2>
@@ -329,26 +335,25 @@ function OrbitalInitiatives() {
           </button>
         ))}
       </div>
-      <div className="solar-controls" inert={!!item}>
-        {ready && (
-          <button
-            type="button"
-            onClick={() => {
-              play.current.paused = !paused;
-              setPaused(!paused);
-            }}
-          >
-            <span aria-hidden>{paused ? "▶" : "Ⅱ"}</span>
-            {paused ? "Resume" : "Pause"} orbits
-          </button>
-        )}
-        <a href="#speakers">Skip initiatives ↓</a>
-      </div>
+      
       {item && (
         <article className="initiative-detail" aria-labelledby="initiative-detail-title" inert={!detail}>
-          <button ref={back} className="initiative-back" onClick={close}>
-            ← &nbsp; Back to initiatives
-          </button>
+          <div className="initiative-detail-bar">
+            <button ref={back} className="initiative-back" onClick={close}>
+              ← &nbsp; Back to initiatives
+            </button>
+            <div className="initiative-nav" role="group" aria-label="Switch initiative">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous initiative">
+                ← Prev
+              </button>
+              <span className="initiative-counter" aria-live="polite">
+                {String(index + 1).padStart(2, "0")} / {String(initiatives.length).padStart(2, "0")}
+              </span>
+              <button type="button" onClick={() => step(1)} aria-label="Next initiative">
+                Next →
+              </button>
+            </div>
+          </div>
           <div className="initiative-detail-grid">
             <div className="initiative-detail-photo">
               <Image

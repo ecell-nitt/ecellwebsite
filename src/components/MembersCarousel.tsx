@@ -1,16 +1,47 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createNoteCarousel, rosette, slotStyle } from "@/components/noteCarousel";
 import type { TeamMember } from "@/content/ecell";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const SPREAD = 80; // portrait notes are narrow, so neighbours sit further out than the initiative notes
 
+const CORE_ORDER = ["bavin", "tejas", "hem", "kaif", "tulsi"];
+
+function getCoreRank(name: string): number {
+  const s = name.trim().toLowerCase();
+  for (let i = 0; i < CORE_ORDER.length; i++) {
+    if (new RegExp(`\\b${CORE_ORDER[i]}\\b`, "i").test(s)) return i;
+  }
+  return 999;
+}
+
 // same motion engine as the initiatives carousel; portrait "member notes" instead of landscape banknotes
 export default function MembersCarousel({ members, label }: { members: TeamMember[]; label: string }) {
-  const N = members.length;
+  const sortedMembers = useMemo(() => {
+    const isCore =
+      /\bcore\b/i.test(label) ||
+      members.filter((m) => getCoreRank(m.name) < 999).length >= 3;
+
+    const list = [...members];
+    if (isCore) {
+      list.sort((a, b) => {
+        const ra = getCoreRank(a.name);
+        const rb = getCoreRank(b.name);
+        if (ra !== rb) return ra - rb;
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true });
+      });
+    } else {
+      list.sort((a, b) =>
+        a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true })
+      );
+    }
+    return list;
+  }, [members, label]);
+
+  const N = sortedMembers.length;
   const wrap = (o: number) => ((((o + N / 2) % N) + N) % N) - N / 2;
   const [{ active, bounded }, setPosition] = useState({ active: 0, bounded: false });
   const stage = useRef<HTMLDivElement>(null);
@@ -38,7 +69,7 @@ export default function MembersCarousel({ members, label }: { members: TeamMembe
         style={{ "--rosette": rosette } as CSSProperties}
       >
         <div aria-hidden className="note-floor" />
-        {members.map((m, i) => {
+        {sortedMembers.map((m, i) => {
           const o = wrap(i);
           const st = slotStyle(o, SPREAD);
           return (
@@ -88,7 +119,7 @@ export default function MembersCarousel({ members, label }: { members: TeamMembe
         </button>
         <p aria-live="polite" className="min-w-[5.5rem] text-center text-[0.8rem] font-medium tracking-[0.24em] text-ivory/70 tabular-nums">
           <span className="text-champagne">{pad(active + 1)}</span> / {pad(N)}
-          <span className="sr-only">: {members[active].name}, {members[active].role}</span>
+          <span className="sr-only">: {sortedMembers[active].name}, {sortedMembers[active].role}</span>
         </p>
         <button type="button" disabled={bounded && active === N - 1} onClick={() => ctrl.current?.step(1)} aria-label="Next member" className="note-arrow">
           →

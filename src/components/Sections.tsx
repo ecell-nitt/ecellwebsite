@@ -1,4 +1,4 @@
-export { default as Initiatives } from "./initiatives/Initiatives";
+﻿export { default as Initiatives } from "./initiatives/Initiatives";
 import MembersCarousel from "@/components/MembersCarousel";
 import { words } from "@/components/reveal";
 import { contact, managers, coreMembers, coordinators } from "@/content/ecell";
@@ -6,7 +6,6 @@ import { contact, managers, coreMembers, coordinators } from "@/content/ecell";
 const gutter = "px-[clamp(1.25rem,5vw,5rem)]";
 const eyebrow = "flex items-center gap-4 text-[0.72rem] font-medium uppercase tracking-[0.24em] text-champagne/90";
 const rule = <span aria-hidden className="reveal-rule h-px w-10 bg-gradient-to-r from-transparent to-champagne/70" />;
-
 
 export { default as About } from "./About";
 
@@ -47,11 +46,16 @@ export function Contact() {
       <h2 id="contact-title" className="sr-only">
         Contact
       </h2>
-      <div className="mt-10 grid gap-10 text-[0.95rem] leading-[1.7] text-ivory/68 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-8 text-[0.95rem] leading-[1.7] text-ivory/68 sm:grid-cols-2 lg:grid-cols-4 sm:gap-10">
         <div>
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">President</p>
           <p className="mt-2 font-display text-2xl font-semibold text-ivory">{contact.president.name}</p>
-          <a className={link} href={`tel:${contact.president.phone.replaceAll(" ", "")}`}>{contact.president.phone}</a>
+          <a className={`${link} mt-1 inline-block py-1`} href={`tel:${contact.president.phone.replaceAll(" ", "")}`}>{contact.president.phone}</a>
+        </div>
+        <div>
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">Treasurer</p>
+          <p className="mt-2 font-display text-2xl font-semibold text-ivory">{contact.treasurer.name}</p>
+          <a className={`${link} mt-1 inline-block py-1`} href={`tel:${contact.treasurer.phone.replaceAll(" ", "")}`}>{contact.treasurer.phone}</a>
         </div>
         <div>
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">Address</p>

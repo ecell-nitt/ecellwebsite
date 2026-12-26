@@ -13,70 +13,65 @@ export type Initiative = { name: string; image: string; body: string[]; points?:
 export const initiatives: Initiative[] = [
   {
     name: "E-Summit",
-    image: "/images/initiatives/01-e-summit.jpg",
+    image: "/images/initiatives/01-e-summit.webp",
     body: [
-      "E-Summit is E-Cell NIT Trichy's annual flagship event, uniting entrepreneurs, innovators, and industry leaders from across India. It provides a platform for students to explore entrepreneurship through competitions, workshops, and inspiring sessions.",
-      "The 2025 edition witnessed over 1000 participants, featuring guest lectures, panel discussions, and high-energy events that encouraged creativity, innovation, and bold thinking.",
+      "E-Cell NIT Trichy's flagship annual summit uniting founders, innovators, and industry leaders from across India through competitions, workshops, and keynote sessions.",
+      "The 2025 edition brought together 1,000+ participants for guest lectures, panel discussions, and high-energy startup events.",
     ],
   },
   {
     name: "Pitchers",
     image: "/images/initiatives/02-pitchers.jpg",
     body: [
-      "Pitchers is a 36-hour online startup hackathon where participants team up, build ideas rapidly, and receive continuous mentorship. It encourages fast execution, creativity, and teamwork to develop the next big startup concept.",
+      "A fast-paced 36-hour online startup hackathon where student teams rapidly turn bold ideas into working pitches with continuous mentorship.",
+      "Built for speed, teamwork, and creative execution, Pitchers pushes participants to validate and present their next big concept.",
     ],
   },
   {
     name: "Startup Internship Portal",
-    image: "/images/initiatives/03-startup-internship-portal.jpg",
+    image: "/images/initiatives/03-startup-internship-portal.webp",
     body: [
-      "The Startup Internship Portal (SIP) connects startups with talented students at NIT Trichy. It streamlines the hiring process by helping startups post opportunities, screen applications, and onboard interns seamlessly.",
-      "SIP enables founders to find skilled contributors while giving students hands-on startup experience, industry exposure, and mentorship. Through strong industry collaborations, SIP continues to strengthen the campus startup ecosystem.",
+      "Connects high-growth startups directly with NIT Trichy students, streamlining role postings, application screening, and intern onboarding.",
+      "Startups gain skilled contributors while students earn hands-on product experience, industry exposure, and real-world mentorship.",
     ],
   },
   {
     name: "Founder's Meet",
-    image: "/images/initiatives/04-founders-meet.jpg",
+    image: "/images/initiatives/04-founders-meet.webp",
     body: [
-      "Founder's Meet brings together all student founders of NIT Trichy for an open roundtable discussion. It creates a space for sharing journeys, exchanging ideas, discussing challenges, and fostering deeper collaboration within the campus startup ecosystem.",
+      "An open roundtable bringing together NIT Trichy's student founders to share journeys, exchange ideas, and tackle building challenges together.",
+      "Designed to spark deeper collaboration and build a tight-knit, high-trust campus founder community.",
     ],
   },
   {
     name: "E-Cell Community",
-    image: "/images/initiatives/05-e-cell-community.jpg",
+    image: "/images/initiatives/05-e-cell-community.webp",
     body: [
-      "The E-Cell Community initiative builds a vibrant space for students interested in entrepreneurship. It promotes learning, collaboration, and exploration through informative content, discussions, and interactive sessions.",
-      "One key highlight is the Career Spotlight Series, which helps freshmen understand diverse fields such as software development, product management, and consulting, empowering them to make informed career choices.",
+      "A vibrant campus space for students exploring entrepreneurship through curated discussions, learning resources, and interactive sessions.",
+      "Features the Career Spotlight Series, helping freshmen explore software, product management, and consulting early on.",
     ],
   },
   {
     name: "HeadStart",
-    image: "/images/initiatives/06-headstart.jpg",
+    image: "/images/initiatives/06-headstart.webp",
     body: [
-      "HeadStart is E-Cell's pre-incubation program designed to help students develop strong business ideas and build early prototypes over 6–8 weeks with structured support.",
-      "The 2025 edition saw participation from 33 teams and 120+ students. The program included weekly workshops on business models, MVP development, customer validation, and go-to-market strategies, along with personalized one-on-one mentorship.",
+      "A structured 6–8 week pre-incubation program guiding students from raw business ideas to early working prototypes.",
+      "The 2025 edition mentored 33 teams and 120+ students through weekly workshops on MVPs, validation, and go-to-market strategy.",
     ],
   },
   {
     name: "Build 0 to 1",
-    image: "/images/initiatives/07-build-0-to-1.jpg",
+    image: "/images/initiatives/07-build-0-to-1.webp",
     body: [
-      "Build 0 to 1 is E-Cell NIT Trichy's exclusive program that supports early-stage campus startups. The initiative helps founders refine their ideas, build products, and launch within a short cycle.",
-      "Each startup is paired with an E-Cell member (POC) who provides hands-on assistance, exposure, and continuous guidance.",
-      "Build 0 to 1 not only accelerates startup progress but also cultivates an entrepreneurial mindset among students.",
-    ],
-    points: [
-      "Funding and growth support",
-      "Mentorship across multiple domains",
-      "Networking with founders and industry leaders",
-      "Access to essential tools and infrastructure",
-      "Dedicated teams for tech, product, design, and marketing",
+      "E-Cell's exclusive accelerator for early-stage campus startups, pairing each team with a dedicated POC to refine, build, and launch quickly.",
+      "Teams receive multi-domain mentorship, founder networking, essential infrastructure, and dedicated tech, product, design, and marketing support.",
     ],
   },
 ];
 
 export const contact = {
   president: { name: "Bavin", phone: "+91 74183 17065" },
+  treasurer: { name: "Tejas", phone: "+91 80557 43896" },
   address: "Tanjore Main Road, National Highway 67, Near BHEL Trichy, Tiruchirappalli, Tamil Nadu 620015",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/ecellnitt/" },
@@ -101,8 +96,9 @@ export const nav = [
 // "Our impact" figures. Each one is historical and tied to its edition or period, not a cumulative total.
 export const stats = [
   { value: 21, label: "Years of legacy", detail: "Since 2005" }, // about.introduction: established in 2005
-  { value: 1000, suffix: "+", label: "E-Summit participants", detail: "2025 edition" }, // E-Summit text
-  { value: 120, suffix: "+", label: "Students at HeadStart", detail: "2025 edition" }, // HeadStart text
+  { value: 5000, suffix: "+", label: "E-Summit participants", detail: "2025 edition" }, // E-Summit text
+  { value: 300, suffix: "+", label: "Students at HeadStart", detail: "2025 edition" },
+  { value: 50, suffix: "+", label: "Startups incubated", detail: "FOUNDED & BACKED" }, // HeadStart text
 ];
 
 export type TeamMember = { name: string; role: string; photo: string };
@@ -160,27 +156,27 @@ export const coreMembers: TeamMember[] = [
 
 // Coordinators from the supplied E-Cell introduction posters (duplicate omitted).
 export const coordinators: TeamMember[] = [
-  { name: "Rajbir Singh", role: "Tech Coordinator", photo: "/images/coordinators/rajbir-singh.webp" },
-  { name: "Tharunesh", role: "Design Coordinator", photo: "/images/coordinators/tharunesh.webp" },
-  { name: "Piyush", role: "Operations Coordinator", photo: "/images/coordinators/piyush.webp" },
-  { name: "Aditya Jadhav", role: "AI and Automation Coordinator", photo: "/images/coordinators/aditya-jadhav.webp" },
-  { name: "Gopichand", role: "Tech Coordinator", photo: "/images/coordinators/gopichand.webp" },
-  { name: "Pranav Kumar Dewangan", role: "Tech Coordinator", photo: "/images/coordinators/pranav-kumar-dewangan.webp" },
-  { name: "Prathinga", role: "Operations and Strategy Coordinator", photo: "/images/coordinators/prathinga.webp" },
-  { name: "Lenka Shervani", role: "Coordinator", photo: "/images/coordinators/lenka-shervani.webp" },
-  { name: "Nethra", role: "Tech Coordinator", photo: "/images/coordinators/nethra.webp" },
-  { name: "Joliene", role: "AI and Automation Coordinator", photo: "/images/coordinators/joliene.webp" },
-  { name: "Harini T", role: "Tech Coordinator", photo: "/images/coordinators/harini-t.webp" },
-  { name: "S. Dharsan", role: "Operations Coordinator", photo: "/images/coordinators/s-dharsan.webp" },
-  { name: "Shreethillai Ganesh S", role: "Tech Coordinator", photo: "/images/coordinators/shreethillai-ganesh-s.webp" },
-  { name: "Mithun Sai", role: "Tech Coordinator", photo: "/images/coordinators/mithun-sai.webp" },
   { name: "Aarabh", role: "Design Coordinator", photo: "/images/coordinators/aarabh.webp" },
-  { name: "Niharika", role: "Operations Coordinator", photo: "/images/coordinators/niharika.webp" },
-  { name: "Kausthubh Nikam", role: "AI and Automation Coordinator", photo: "/images/coordinators/kausthubh-nikam.webp" },
-  { name: "Kanak Anil Malpani", role: "Tech Coordinator", photo: "/images/coordinators/kanak-anil-malpani.webp" },
+  { name: "Aditya Jadhav", role: "AI and Automation Coordinator", photo: "/images/coordinators/aditya-jadhav.webp" },
+  { name: "Anvay Bendre", role: "AI and Automation Coordinator", photo: "/images/coordinators/anvay-bendre.webp" },
   { name: "Aruna H", role: "Operations Coordinator", photo: "/images/coordinators/aruna-h.webp" },
+  { name: "Gopichand", role: "Tech Coordinator", photo: "/images/coordinators/gopichand.webp" },
+  { name: "Harini T", role: "Tech Coordinator", photo: "/images/coordinators/harini-t.webp" },
   { name: "Harjit V", role: "Operations Coordinator", photo: "/images/coordinators/harjit-v.webp" },
   { name: "Jathin", role: "Operations Coordinator", photo: "/images/coordinators/jathin.webp" },
-  { name: "Anvay Bendre", role: "AI and Automation Coordinator", photo: "/images/coordinators/anvay-bendre.webp" },
+  { name: "Joliene", role: "AI and Automation Coordinator", photo: "/images/coordinators/joliene.webp" },
+  { name: "Kanak Anil Malpani", role: "Tech Coordinator", photo: "/images/coordinators/kanak-anil-malpani.webp" },
+  { name: "Kausthubh Nikam", role: "AI and Automation Coordinator", photo: "/images/coordinators/kausthubh-nikam.webp" },
+  { name: "Lenka Shervani", role: "Coordinator", photo: "/images/coordinators/lenka-shervani.webp" },
+  { name: "Mithun Sai", role: "Tech Coordinator", photo: "/images/coordinators/mithun-sai.webp" },
+  { name: "Nethra", role: "Tech Coordinator", photo: "/images/coordinators/nethra.webp" },
+  { name: "Niharika", role: "Operations Coordinator", photo: "/images/coordinators/niharika.webp" },
+  { name: "Piyush", role: "Operations Coordinator", photo: "/images/coordinators/piyush.webp" },
+  { name: "Pranav Kumar Dewangan", role: "Tech Coordinator", photo: "/images/coordinators/pranav-kumar-dewangan.webp" },
+  { name: "Prathinga", role: "Operations and Strategy Coordinator", photo: "/images/coordinators/prathinga.webp" },
+  { name: "Rajbir Singh", role: "Tech Coordinator", photo: "/images/coordinators/rajbir-singh.webp" },
+  { name: "S. Dharsan", role: "Operations Coordinator", photo: "/images/coordinators/s-dharsan.webp" },
   { name: "Saishama", role: "Design Coordinator", photo: "/images/coordinators/saishama.webp" },
+  { name: "Shreethillai Ganesh S", role: "Tech Coordinator", photo: "/images/coordinators/shreethillai-ganesh-s.webp" },
+  { name: "Tharunesh", role: "Design Coordinator", photo: "/images/coordinators/tharunesh.webp" },
 ];

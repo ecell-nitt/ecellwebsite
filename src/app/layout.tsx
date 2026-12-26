@@ -1,6 +1,11 @@
+import MobileHeroEnhancer from "../components/MobileHeroEnhancer";
+import ImpactRowLock from "../components/ImpactRowLock";
+import { fontVariables } from "./fonts";
 import type { Metadata } from "next";
+import CustomCursor from "@/components/CustomCursor";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./design-polish.css";
 
 const display = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -12,10 +17,12 @@ const sans = Manrope({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
   title: "E-Cell NIT Trichy",
   description: "The Entrepreneurship Cell of NIT Tiruchirappalli, the campus home for student founders.",
 };
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -23,7 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <CustomCursor />{children}        
+        <ImpactRowLock />
+        <MobileHeroEnhancer />
+      </body>
     </html>
   );
 }

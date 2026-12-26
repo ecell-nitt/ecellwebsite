@@ -137,11 +137,11 @@ h3 {
   height: calc(var(--note-w) / var(--note-ratio) + 3rem);
   perspective: 1800px;
   transform-style: preserve-3d;
-  cursor: grab;
+  cursor: inherit;
 }
 
 .note-stage.is-dragging {
-  cursor: grabbing;
+  cursor: inheritbing;
 }
 
 @media (max-width: 767px) {
@@ -347,7 +347,7 @@ h3 {
     background-color 0.3s;
 }
 
-.note-arrow:disabled { opacity: .35; cursor: default; }
+.note-arrow:disabled { opacity: .35; cursor: inherit; }
 
 .note-arrow:enabled:hover,
 .note-arrow:focus-visible {
@@ -849,5 +849,122 @@ h3 {
   }
   to {
     transform: translateY(6%) scale(1.06);
+  }
+}
+
+
+/* === PREMIUM GOLD SELECTION & TYPOGRAPHY POLISH === */
+::selection {
+  background: #e9c479;
+  color: #090806;
+  text-shadow: none;
+}
+::-moz-selection {
+  background: #e9c479;
+  color: #090806;
+  text-shadow: none;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+.text-champagne {
+  text-shadow: 0 0 28px rgba(233, 196, 121, 0.22);
+}
+
+/* === SUKUNA HARDWARE CURSOR & GPU SPARKLE POOL (DESKTOP ONLY) === */
+@media (pointer: fine), (any-pointer: fine) {
+  html:not(#_s1):not(#_s2):not(#_s3),
+  html:not(#_s1):not(#_s2):not(#_s3) body,
+  html:not(#_s1):not(#_s2):not(#_s3) body *,
+  html:not(#_s1):not(#_s2):not(#_s3) body *::before,
+  html:not(#_s1):not(#_s2):not(#_s3) body *::after {
+    cursor: url("/cursors/sukuna/arrow-40.png?v=4") 6 4, auto !important;
+  }
+
+  html:not(#_s1):not(#_s2):not(#_s3) body a,
+  html:not(#_s1):not(#_s2):not(#_s3) body a *,
+  html:not(#_s1):not(#_s2):not(#_s3) body button,
+  html:not(#_s1):not(#_s2):not(#_s3) body button *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="button"],
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="button"] *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="link"],
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="link"] *,
+  html:not(#_s1):not(#_s2):not(#_s3) body select,
+  html:not(#_s1):not(#_s2):not(#_s3) body label,
+  html:not(#_s1):not(#_s2):not(#_s3) body summary,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-pointer,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-pointer *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .solar-object,
+  html:not(#_s1):not(#_s2):not(#_s3) body .solar-object *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .speaker-face button,
+  html:not(#_s1):not(#_s2):not(#_s3) body .speaker-face button *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .site-toggle,
+  html:not(#_s1):not(#_s2):not(#_s3) body .site-toggle *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [data-dragging]:not([data-dragging="false"]),
+  html:not(#_s1):not(#_s2):not(#_s3) body [data-dragging]:not([data-dragging="false"]) *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-grabbing,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-grabbing * {
+    cursor: url("/cursors/sukuna/hand-42.png?v=4") 11 10, pointer !important;
+  }
+
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="text"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="email"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="search"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="tel"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="password"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="url"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="number"],
+  html:not(#_s1):not(#_s2):not(#_s3) body textarea,
+  html:not(#_s1):not(#_s2):not(#_s3) body [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.sukuna-sparks-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2147483640;
+  contain: strict;
+}
+.sukuna-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.sukuna-spark-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background-image: none;
+}
+.sukuna-spark-star {
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  background-image: none;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+.sukuna-spark-flame {
+  width: 16px;
+  height: 3.5px;
+  margin-left: -8px;
+  margin-top: -1.75px;
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, #ff3b3b 0%, #ff7a33 55%, #ffd166 100%);
+}
+
+@media (pointer: coarse) and (any-pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sukuna-sparks-layer {
+    display: none !important;
   }
 }
