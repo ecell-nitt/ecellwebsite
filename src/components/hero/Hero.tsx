@@ -101,7 +101,7 @@ export default function Hero() {
               NIT Trichy
             </p>
             <p className="hero-rise mt-[clamp(1rem,2vw,1.75rem)] max-w-[22ch] font-display text-[clamp(1.35rem,2.6vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.02em] text-ivory/80 [animation-delay:500ms]">
-              Where bold ideas find <span className="text-champagne">capital.</span>
+              Fostering Entrepreneurship, Empowering Students.
             </p>
           </div>
           <a href="#about" className="hero-scroll" aria-label="Scroll down to About E-Cell">

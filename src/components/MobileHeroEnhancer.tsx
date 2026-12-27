@@ -19,7 +19,7 @@ export default function MobileHeroEnhancer() {
     if (hero.querySelector('[data-mobile-hero-extras="1"]')) return;
 
     const tagline = Array.from(hero.querySelectorAll<HTMLElement>("p")).find((p) =>
-      /bold ideas find capital/i.test(p.textContent || "")
+      /bold ideas find capital|fostering entrepreneurship/i.test(p.textContent || "")
     );
     const anchor = tagline || hero.querySelector("h1");
     if (!anchor || !anchor.parentElement) return;

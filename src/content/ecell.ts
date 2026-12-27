@@ -1,10 +1,14 @@
 // Copied from the official site, https://e-cellnitt.org/ (October 2026). Keep in sync with it.
 
 export const about = {
-  introduction: "Since 2005, E-Cell NIT Trichy has fostered entrepreneurship on campus through events, guest lectures and workshops.",
-  mission: "We help students test ideas, build prototypes and learn from founders who have started ventures of their own.",
-  focus: ["Ideation & validation", "Prototyping & growth", "Community & mentorship"],
-  vision: "We want every student at NIT Trichy with an idea to find the people, skills and support to build a venture.",
+  introduction: "Established in 2005, E-Cell NIT Trichy is a student-driven platform dedicated to nurturing entrepreneurial mindsets, fostering innovation, and empowering aspiring entrepreneurs through flagship summits, industry interactions, and hands-on initiatives.",
+  mission: "To cultivate an entrepreneurial mindset among students by providing the right exposure, knowledge, mentorship, and opportunities to transform innovative ideas into impactful ventures.",
+  focus: [
+    "Ideation & Innovation: Encouraging creative thinking and problem-solving.",
+    "Entrepreneurial Development: Building essential business and leadership skills.",
+    "Startup Ecosystem: Connecting aspiring founders with mentors, experts, and opportunities.",
+  ],
+  vision: "To build a thriving entrepreneurial ecosystem where students are empowered to think independently, innovate fearlessly, and transform their ideas into meaningful ventures that create lasting impact.",
 };
 
 export type Initiative = { name: string; image: string; body: string[]; points?: string[] };
@@ -143,16 +147,12 @@ export const managers = [
 ];
 
 export const coreMembers: TeamMember[] = [
-  { name: "Tejas", role: "Treasurer" },
-  { name: "Tulsi Patidar", role: "External Affairs" },
-  { name: "Kaif", role: "Internal Affairs" },
-  { name: contact.president.name, role: "President" },
-  { name: "Hem Sai", role: "Chairperson" },
-].map(({ name, role }) => ({
-  name,
-  role,
-  photo: `/images/core/${name.toLowerCase().replaceAll(" ", "-")}.webp`,
-}));
+  { name: "Tejas", role: "Treasurer", photo: "/images/core/tejas.webp" },
+  { name: "Tulsi", role: "Head of External Affairs", photo: "/images/core/tulsi-patidar.webp" },
+  { name: "Kaif", role: "Head of Internal Affairs", photo: "/images/core/kaif.webp" },
+  { name: contact.president.name, role: "President", photo: `/images/core/${contact.president.name.toLowerCase().replaceAll(" ", "-")}.webp` },
+  { name: "Hem", role: "Overall Coordinator", photo: "/images/core/hem-sai.webp" },
+];
 
 // Coordinators from the supplied E-Cell introduction posters (duplicate omitted).
 export const coordinators: TeamMember[] = [
@@ -175,7 +175,7 @@ export const coordinators: TeamMember[] = [
   { name: "Pranav Kumar Dewangan", role: "Tech Coordinator", photo: "/images/coordinators/pranav-kumar-dewangan.webp" },
   { name: "Prathinga", role: "Operations and Strategy Coordinator", photo: "/images/coordinators/prathinga.webp" },
   { name: "Rajbir Singh", role: "Tech Coordinator", photo: "/images/coordinators/rajbir-singh.webp" },
-  { name: "S. Dharsan", role: "Operations Coordinator", photo: "/images/coordinators/s-dharsan.webp" },
+  { name: "Dharsan", role: "Operations Coordinator", photo: "/images/coordinators/s-dharsan.webp" },
   { name: "Saishama", role: "Design Coordinator", photo: "/images/coordinators/saishama.webp" },
   { name: "Shreethillai Ganesh S", role: "Tech Coordinator", photo: "/images/coordinators/shreethillai-ganesh-s.webp" },
   { name: "Tharunesh", role: "Design Coordinator", photo: "/images/coordinators/tharunesh.webp" },

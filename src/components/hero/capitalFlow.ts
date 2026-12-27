@@ -21,13 +21,13 @@ export function createFlow(reduced: boolean) {
 
   // Only layout changes invalidate the section positions. Scroll just reads the offset.
   function measure() {
-    tops = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
+    tops = sections.map(section => (section ? section.getBoundingClientRect().top : 0) + window.scrollY);
     range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   }
 
   function sample(width: number, height: number) {
     const y = MathUtils.clamp(window.scrollY, 0, range);
-    const travel = 1 - (tops[0] - y) / height;
+    const travel = tops.length > 0 ? 1 - (tops[0] - y) / height : 0;
     state.curtain = MathUtils.clamp(travel, 0, 1);
     state.count = width <= 960 ? 0 : width < 1024 ? 2 : 4;
     split = reduced ? Number(travel >= 0.055) : ease(travel, 0.025, 0.7);

@@ -40,7 +40,7 @@ export default function Entrance() {
         <Image src="/images/ecell-logo.png" alt="" width={306} height={476} loading="eager" />
         <div>E<span>-</span>CELL</div>
         <strong>NIT TRICHY</strong>
-        <p>Where bold ideas find <span>capital.</span></p>
+        <p>Fostering Entrepreneurship, Empowering Students.</p>
       </div>
       <button className="rise-enter" aria-label="Enter E-Cell NIT Trichy">
         <span>TAP TO ENTER</span>

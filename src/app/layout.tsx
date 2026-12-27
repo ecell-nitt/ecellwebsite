@@ -1,4 +1,4 @@
-﻿import { ObserverGuard } from "@/components/ObserverGuard";
+import { ObserverGuard } from "@/components/ObserverGuard";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import MobileHeroEnhancer from "../components/MobileHeroEnhancer";
 import ImpactRowLock from "../components/ImpactRowLock";

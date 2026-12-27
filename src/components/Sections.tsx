@@ -76,6 +76,12 @@ export function Contact() {
                 Members
               </a>
             </li>
+                      <li>
+              <a className={link} href="https://headstart.e-cellnitt.org/" target="_blank" rel="noopener noreferrer">Headstart</a>
+            </li>
+            <li>
+              <a className={link} href="https://sip.e-cellnitt.org/" target="_blank" rel="noopener noreferrer">SIP</a>
+            </li>
           </ul>
         </div>
       </div>
