@@ -10,7 +10,7 @@ export interface InitiativeItem {
   href?: string;
 }
 
-export function InitiativesSection({ items }: { items: InitiativeItem[] }) {
+export function Initiatives({ items = [] }: { items?: InitiativeItem[] }) {
   return (
     <section className="w-full max-w-full overflow-x-clip px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
@@ -48,3 +48,6 @@ export function InitiativesSection({ items }: { items: InitiativeItem[] }) {
     </section>
   );
 }
+
+export const InitiativesSection = Initiatives;
+export default Initiatives;
