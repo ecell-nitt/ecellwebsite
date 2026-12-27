@@ -1,0 +1,575 @@
+/* Fade the campus photo to the page colour before the orbital scene begins. */
+#impact:has(+ #events)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(5rem, 12vw, 10rem);
+  background: linear-gradient(transparent, var(--background));
+  pointer-events: none;
+  z-index: -1;
+}
+.universe {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: max(610px, calc(100svh - var(--header-height)));
+  overflow: clip;
+  color: #f5e5bf;
+  outline: none;
+}
+.universe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, #170e05 0, #070604 28%, #030303 65%);
+  mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+}
+.universe button {
+  cursor: inherit;
+}
+.universe h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font:
+    600 clamp(1rem, 1.55vw, 1.85rem) / 1.2 var(--font-display),
+    sans-serif;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  color: #efd196;
+  padding-top: clamp(1.2rem, 3.2svh, 3rem);
+}
+.universe h2::before,
+.universe h2::after {
+  content: "";
+  width: min(7vw, 7rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ebc479);
+}
+.universe h2::after {
+  transform: rotate(180deg);
+}
+.solar-stage {
+  position: relative;
+  height: max(460px, calc(100svh - var(--header-height) - clamp(8rem, 16svh, 12rem)));
+  align-self: center;
+  display: grid;
+  place-content: center;
+}
+.solar-stage canvas {
+  display: none;
+}
+.solar-object {
+  min-height: 44px;
+  color: #faebca;
+}
+.solar-stage:not([data-painted]) .solar-object,
+.solar-stage:not([data-painted]) .solar-object span,
+.universe[data-ready="false"] .solar-object,
+.universe[data-ready="false"] .solar-object span {
+  position: static;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+.solar-stage:not([data-painted]) .solar-object i,
+.universe[data-ready="false"] .solar-object i {
+  display: none;
+}
+[data-ready="true"] .solar-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+[data-ready="true"] [data-painted] .solar-object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  font-size: clamp(0.875rem, 1.04vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 8px #000,
+    0 0 2px #000;
+  transition: color 0.3s;
+}
+[data-ready="true"] .solar-object {
+  border-radius: 50%;
+}
+.solar-object:hover,
+.solar-object:focus-visible {
+  color: #ffdc83;
+}
+[data-ready="true"] [data-painted] .solar-object span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 7em;
+  text-wrap: balance;
+  padding: 2px;
+}
+.solar-object i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 1px;
+  background: #dbb46688;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.solar-controls {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+.solar-controls button,
+.initiative-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 44px;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 600;
+}
+.solar-controls button span {
+  display: grid;
+  place-items: center;
+  width: 2.45em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d5ad5b;
+  color: #ffdb8a;
+}
+.solar-controls button:hover span {
+  box-shadow: 0 0 18px #ffad3344;
+}
+.solar-controls a {
+  position: absolute;
+  right: 3vw;
+  font-size: 0.85rem;
+  color: #c5aa7c;
+  padding: 0.9rem 0;
+}
+.universe h2,
+.solar-controls {
+  transition: opacity 0.32s;
+}
+[data-selected="true"] :is(.solar-controls, h2) {
+  opacity: 0;
+}
+[data-selected="true"] .solar-stage canvas {
+  mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+}
+.initiative-detail {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1rem, 4vw, 4rem) 6vw;
+  background: radial-gradient(ellipse at 22% 56%, #22190e, #080807 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+[data-detail="true"] .initiative-detail {
+  position: relative;
+  grid-area: 1/1/4/2;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+.universe > h2 {
+  grid-area: 1/1;
+}
+.solar-stage {
+  grid-area: 2/1;
+}
+.solar-controls {
+  grid-area: 3/1;
+}
+.initiative-detail::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dbb066, transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+[data-detail="true"] .initiative-detail::before {
+  transform: scaleX(1);
+}
+.initiative-back {
+  margin: 1rem 0 2rem;
+  color: #edcc90;
+}
+.initiative-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 6rem);
+  max-width: 86rem;
+  margin: auto;
+}
+.initiative-detail-copy > *,
+.initiative-detail-photo {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.32s,
+    transform 0.32s;
+}
+[data-detail="true"] :is(.initiative-detail-copy > *, .initiative-detail-photo) {
+  opacity: 1;
+  transform: none;
+}
+.initiative-detail-copy > :first-child {
+  transition-delay: 0.06s;
+}
+.initiative-detail-copy > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+.initiative-detail-copy > :nth-child(n + 3) {
+  transition-delay: 0.21s;
+}
+.initiative-detail-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  border: 1px solid #b68a4a44;
+  background: var(--color-ink);
+}
+.initiative-detail-photo img {
+  object-fit: contain;
+}
+.initiative-detail-copy h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  color: var(--color-champagne);
+  font-size: clamp(1.55rem, 2.75vw, 2.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.initiative-detail-copy p,
+.initiative-detail-copy li {
+  color: var(--color-ivory);
+  font-size: clamp(0.94rem, 1.2vw, 1.04rem);
+  line-height: 1.75;
+}
+.initiative-detail-copy p + p,
+.initiative-detail-copy ul + p {
+  margin-top: 0.9rem;
+}
+.initiative-detail-copy ul {
+  margin: 0.9rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.initiative-detail-copy li::marker {
+  color: var(--color-antique);
+}
+
+.mobile-initiatives {
+  display: block;
+  min-height: 0;
+  padding: 1.5rem 0 3.5rem;
+}
+.mobile-initiatives::before {
+  mask-image: linear-gradient(transparent, #0003 6%, black 22%, black 78%, #0003 94%, transparent);
+}
+.initiative-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: .25rem auto .5rem;
+}
+.initiative-pages button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 44px;
+}
+.initiative-pages button::before {
+  content: "";
+  background: #967849;
+  border-radius: 3px;
+  width: 6px;
+  height: 6px;
+  transition: width .24s, background .24s;
+}
+.initiative-pages button[aria-current="true"]::before {
+  width: 22px;
+  background: #f5cd84;
+}
+.initiative-swipes[data-dragging] {
+  cursor: inheritbing;
+}
+.initiative-swipes {
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: inherit;
+  padding-inline: 6%;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  transition: height 0.25s ease;
+}
+.initiative-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 7%;
+}
+.initiative-swipes:focus-visible {
+  outline: none;
+}
+.initiative-swipes:focus-visible article[data-current="true"] {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: -2px;
+}
+.initiative-swipes article {
+  flex: 0 0 100%;
+  min-width: 0;
+  background: linear-gradient(150deg, #211a0f, #0e0d0b 68%);
+  border: 1px solid #dca86355;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.initiative-card-photo {
+  position: relative;
+  aspect-ratio: 3/2;
+  mask-image: linear-gradient(to bottom, black 78%, #000c 86%, transparent);
+}
+.initiative-card-photo img {
+  object-fit: cover;
+}
+.initiative-card-copy {
+  padding: clamp(1rem, 5vw, 2rem);
+  font-size: clamp(0.91rem, 3.85vw, 1.05rem);
+  line-height: 1.63;
+  color: var(--color-ivory);
+}
+.initiative-card-copy h3 {
+  font:
+    600 clamp(1.25rem, 5.5vw, 1.625rem) / 1.13 var(--font-display),
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: #f3cc88;
+}
+.initiative-card-copy p,
+.initiative-card-copy ul {
+  margin-top: 0.85rem;
+}
+.initiative-card-copy ul {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.initiative-card-copy li::marker {
+  color: #e9bc72;
+}
+@media (orientation: landscape) {
+  .initiative-card-photo {
+    mask-image: linear-gradient(to right, black 78%, #000c 86%, transparent);
+  }
+  .initiative-swipes article {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+  }
+  .initiative-card-photo {
+    aspect-ratio: auto;
+    min-height: 12rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .universe *,
+  .universe *::before {
+    transition: none !important;
+  }
+  .solar-controls button {
+    display: none;
+  }
+}
+
+.initiative-detail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.initiative-detail-bar .initiative-back {
+  margin: 0;
+}
+.initiative-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.initiative-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid #d5ad5b66;
+  background: #141008;
+  color: #f3cc88;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.initiative-nav button:hover,
+.initiative-nav button:focus-visible {
+  border-color: #f3cc88;
+  background: #22190e;
+  transform: translateY(-1px);
+}
+.initiative-counter {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #c5aa7c;
+  min-width: 4.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+/* === UNIFORM INITIATIVE SIZING (DESKTOP + MOBILE) === */
+.initiative-detail {
+  padding: clamp(1rem, 3vw, 3rem) 6vw clamp(2rem, 4vw, 4rem);
+}
+.initiative-detail-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  max-width: 82rem;
+  margin: 0 auto;
+}
+.initiative-detail-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 62svh;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.initiative-detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.initiative-detail-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.initiative-detail-copy h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 2.5vw, 2.4rem);
+  line-height: 1.1;
+}
+.initiative-detail-copy p,
+.initiative-detail-copy li {
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.7;
+}
+.initiative-detail-copy ul {
+  margin: 0.85rem 0 0;
+}
+.initiative-detail-copy p + p,
+.initiative-detail-copy ul + p {
+  margin-top: 0.85rem;
+}
+
+/* Mobile swipe cards: identical photo ratio & balanced text */
+.initiative-card-photo {
+  aspect-ratio: 4 / 3;
+}
+.initiative-card-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+.initiative-card-copy {
+  padding: 1.25rem 1.35rem 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+.initiative-card-copy h3 {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+@media (max-width: 900px) {
+  .initiative-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .initiative-detail-photo {
+    max-height: 48svh;
+  }
+}
+
+
+/* === STRICT UNIFORM MOBILE CARDS (LOCKED HEIGHT & IMAGE) === */
+.mobile-initiatives .initiative-swipes article {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 27.5rem !important;
+  min-height: 27.5rem !important;
+  max-height: 27.5rem !important;
+  overflow: hidden !important;
+}
+.mobile-initiatives .initiative-card-photo {
+  width: 100% !important;
+  height: 13.5rem !important;
+  min-height: 13.5rem !important;
+  max-height: 13.5rem !important;
+  flex: 0 0 13.5rem !important;
+  overflow: hidden !important;
+  mask-image: linear-gradient(to bottom, black 82%, transparent) !important;
+}
+.mobile-initiatives .initiative-card-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+.mobile-initiatives .initiative-card-copy {
+  flex: 1 1 auto !important;
+  padding: 1rem 1.25rem 1.25rem !important;
+  overflow: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+}
+.mobile-initiatives .initiative-swipes article,
+.mobile-initiatives .initiative-card-photo,
+.mobile-initiatives .initiative-card-copy * {
+  touch-action: pan-y pinch-zoom !important;
+}
+.mobile-initiatives .initiative-card-copy h3 {
+  font-size: 1.3rem !important;
+  line-height: 1.15 !important;
+  margin: 0 0 0.5rem !important;
+}
+.mobile-initiatives .initiative-card-copy p {
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+  margin-top: 0.55rem !important;
+}

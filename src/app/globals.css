@@ -1,0 +1,970 @@
+﻿@import "tailwindcss";
+
+:root {
+  --background: #080909;
+  --foreground: #f5f0e7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: #080909;
+  --color-ink-soft: #101110;
+  --color-ivory: #f5f0e7;
+  --color-champagne: #f0d29e;
+  --color-antique: #b68a4a;
+  --color-bronze: #79552d;
+  --color-neutral-gold: #c7c2b6;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+html { scroll-padding-top: var(--header-height); --header-height: 80px; }
+@media (max-width: 960px) {
+  html { --header-height: 68px; }
+  .hero-fallback { display: none; }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(60% 55% at 72% 42%, rgb(182 138 74 / 0.13), transparent 70%),
+    radial-gradient(40% 35% at 84% 18%, rgb(231 197 141 / 0.06), transparent 70%),
+    radial-gradient(90% 70% at 50% 120%, #101110, transparent 70%),
+    linear-gradient(180deg, #0b0c0b 0%, #080909 55%, #060707 100%);
+}
+
+/* Clock tower: pre-graded bronze photo on black; `screen` drops the black so only the masonry glows */
+.hero-tower {
+  right: 0;
+  bottom: 0;
+  width: min(52vw, 900px);
+  height: 100%;
+  background: url("/images/nitt-clock-tower.jpg") 42% 0% / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.33;
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 40%, #000 30%, transparent 80%);
+  transform: translate3d(var(--tower-x, 0px), var(--tower-y, 0px), 0) scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-veil {
+  background:
+    radial-gradient(55% 70% at 18% 58%, rgb(8 9 9 / 0.82), rgb(8 9 9 / 0.35) 60%, transparent 80%),
+    linear-gradient(0deg, rgb(8 9 9 / 0.9), transparent 22%);
+}
+
+@media (orientation: portrait) {
+  .hero-atmosphere {
+    background:
+      radial-gradient(90% 45% at 60% 24%, rgb(182 138 74 / 0.14), transparent 72%),
+      linear-gradient(180deg, #0b0c0b 0%, #080909 60%, #060707 100%);
+  }
+  .hero-tower {
+    width: 78vw;
+    height: 62%;
+    top: 0;
+    bottom: auto;
+    opacity: 0.24;
+  }
+  /* portrait: copy sits low and the stream fills the top */
+  .hero-veil {
+    background: linear-gradient(0deg, rgb(8 9 9 / 0.96) 0%, rgb(8 9 9 / 0.85) 42%, transparent 68%);
+  }
+}
+
+.hero-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8vw;
+}
+
+.hero-fallback-glyph {
+  font-size: clamp(14rem, 34vw, 32rem);
+  line-height: 1;
+  color: #b68a4a;
+  opacity: 0.22;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- Initiatives: banknote carousel ---------- */
+
+.note-stage {
+  --note-w: min(760px, 64vw);
+  --note-ratio: 2.15;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  height: calc(var(--note-w) / var(--note-ratio) + 3rem);
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  cursor: inherit;
+}
+
+.note-stage.is-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 767px) {
+  .note-stage {
+    --note-w: 86vw;
+    --note-ratio: 1.7;
+  }
+  .note-serial {
+    display: none;
+  }
+  .note-issuer {
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+}
+
+.note-slot {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: var(--note-w);
+  transform-style: preserve-3d;
+}
+
+.note-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--note-w) * 1.1);
+  height: 3rem;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(182 138 74 / 0.12), rgb(0 0 0 / 0.5) 45%, transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  gap: 4%;
+  aspect-ratio: var(--note-ratio);
+  padding: 4.2% 4.6%;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    var(--rosette) no-repeat 104% 120% / auto 105%,
+    repeating-linear-gradient(115deg, rgb(182 138 74 / 0.045) 0 1px, transparent 1px 5px),
+    radial-gradient(120% 140% at 85% 0%, #1d1a14, #0e0f0e 62%);
+  box-shadow:
+    0 0 0 1px rgb(182 138 74 / 0.5),
+    0 40px 70px -30px rgb(0 0 0 / 0.9),
+    0 12px 24px -12px rgb(0 0 0 / 0.7);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-front .note {
+  transform: rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+}
+
+/* inner engraved frame */
+.note::before,
+.member-note::before {
+  content: "";
+  position: absolute;
+  inset: 2.6%;
+  border: 1px solid rgb(182 138 74 / 0.4);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #0e0f0e,
+    inset 0 0 0 4px rgb(182 138 74 / 0.18);
+  pointer-events: none;
+}
+
+/* soft sheen across the paper */
+.note::after,
+.member-note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 236 200 / 0.06) 48%, transparent 62%);
+  pointer-events: none;
+}
+
+/* darkens notes as they move away from the centre (cheaper than animating a filter) */
+.note-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #080909;
+  pointer-events: none;
+}
+
+.note-photo {
+  position: relative;
+  z-index: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(182 138 74 / 0.55),
+    0 0 0 4px #0e0f0e,
+    0 0 0 5px rgb(182 138 74 / 0.22);
+}
+
+.note-photo img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.note-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding-block: 1%;
+}
+
+.note-issuer {
+  font-size: clamp(0.5rem, 0.85vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(231 197 141 / 0.8);
+}
+
+.note-denom {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px #b68a4a;
+  font-variant-numeric: lining-nums;
+}
+
+.note-name {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #f5f0e7;
+  text-wrap: balance;
+}
+
+.note-promise {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.88rem);
+  letter-spacing: 0.02em;
+  color: rgb(231 197 141 / 0.75);
+}
+
+.note-serial {
+  margin-top: 0.2em;
+  font-size: clamp(0.48rem, 0.75vw, 0.62rem);
+  letter-spacing: 0.2em;
+  color: rgb(182 138 74 / 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-seal {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  font-size: clamp(0.85rem, 1.6vw, 1.35rem);
+  color: #e7c58d;
+  background: radial-gradient(circle at 35% 30%, rgb(231 197 141 / 0.16), transparent 70%);
+  box-shadow:
+    0 0 0 1px rgb(182 138 74 / 0.6),
+    inset 0 0 0 3px #0e0f0e,
+    inset 0 0 0 4px rgb(182 138 74 / 0.3);
+}
+
+.note-microprint {
+  position: absolute;
+  top: 0.6%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 5px;
+  letter-spacing: 0.32em;
+  color: rgb(182 138 74 / 0.5);
+  pointer-events: none;
+}
+
+.note-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgb(182 138 74 / 0.4);
+  color: rgb(245 240 231 / 0.8);
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.note-arrow:disabled { opacity: .35; cursor: inherit; }
+
+.note-arrow:enabled:hover,
+.note-arrow:focus-visible {
+  border-color: #e7c58d;
+  color: #e7c58d;
+  background-color: rgb(231 197 141 / 0.06);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
+  .is-front .note {
+    transform: none;
+  }
+}
+
+/* ---------- Type ---------- */
+
+.hero-metal {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  text-shadow: .005em .006em #98631f, .009em .011em #72430e,
+    .013em .016em #522e08, .019em .032em .035em #050300,
+    0 0 .11em #ef9b2b4d;
+}
+.hero-metal::after {
+  content: "E-Cell";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 38%, #fff0c51a 50%, transparent 62%) var(--light, 55%) 0 / 230% 100%,
+    linear-gradient(#f8ebb3 6%, #f3d899 14%, #e9c77f 26%, #cea254 39%,
+      #b28035 47%, #9e6a1f 54%, #c58f38 63%, #e0b05a 75%, #f8db8e 92%, #ffebad 95%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: .003em #ffe4a180;
+}
+@media (orientation: landscape) and (max-width: 800px) {
+  .hero-wordmark { font-size: 16vw; }
+  .hero-exit > div { width: 50vw; }
+  .hero-exit p:last-child { font-size: clamp(1rem, 3vw, 1.35rem); }
+}
+@media (forced-colors: active) {
+  .hero-metal::after { color: CanvasText; -webkit-text-stroke: 0; }
+}
+
+@media (orientation: portrait) and (min-width: 600px) {
+  .hero-wordmark { font-size: min(23vw, 16svh); }
+  .hero-exit { padding-bottom: 11svh; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-wordmark { font-size: min(15vw, 27svh); }
+  .hero-exit p:last-child { font-size: clamp(1rem, 4.4svh, 1.3rem); }
+}
+.hero-scroll { display: none; }
+@media (max-width: 960px) {
+  .hero-scroll {
+    position: absolute;
+    bottom: max(4svh, env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    padding: .65rem 1rem;
+    color: var(--color-champagne);
+    font: 600 .7rem/1.2 var(--font-space-grotesk), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    text-shadow: 0 1px 4px #000;
+  }
+  .hero-tower {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-position: 21% center;
+    opacity: .78;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .hero-veil {
+    background: linear-gradient(#08090999, #0809091a 19%, #08090988 41%, #08090999 54%, #08090911 76%, #08090977);
+  }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  .hero-exit {
+    align-items: flex-start;
+    padding-block: 32svh 0;
+  }
+}
+@media (max-width: 960px) and (orientation: landscape) {
+  .hero-exit { padding-bottom: 13svh; }
+  .hero-tower {
+    background-size: auto 110%;
+    background-position: right top;
+    mask-image: linear-gradient(to right, transparent 28%, black 64%);
+  }
+  .hero-veil { background: linear-gradient(90deg, #080909df, #08090999 46%, transparent 80%); }
+}
+.hero-wordmark {
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em; /* optical: pull the E's stem onto the text column */
+}
+
+/* ---------- Scroll-driven transitions ----------
+   Pure CSS (scroll timelines run off the main thread). Browsers without support, and anyone
+   who prefers reduced motion, simply get the finished state. */
+
+.about-curtain {
+  box-shadow: 0 -2rem 4rem -1rem var(--background);
+}
+
+.hero-dim {
+  background: #080909;
+  opacity: 0;
+}
+
+.reveal-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+
+.reveal-word,
+.reveal-rule {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-stack {
+      timeline-scope: --curtain;
+    }
+    .about-curtain {
+      view-timeline-name: --curtain;
+    }
+    /* A. hero to About: copy lifts away, the coins push in, the light drops, About slides over */
+    .hero-exit,
+    .hero-dim {
+      animation: linear both;
+      animation-timeline: --curtain;
+      animation-range: entry 0% entry 100%;
+    }
+    .hero-exit {
+      animation-name: hero-exit;
+    }
+    .hero-dim {
+      animation-name: hero-dim;
+    }
+
+    /* Lift the next content group gently through the bottom of the viewport. */
+    :is(#impact dl, .universe h2, .speaker-kicker, #speaker-heading, #members h3, #contact > .grid) {
+      animation: section-arrive cubic-bezier(.22, .65, .35, 1) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 18%;
+    }
+
+    /* B. headings: words rise out of their masks one after another */
+    .reveal-word {
+      animation: reveal-word cubic-bezier(.25, .65, .35, 1) both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 2.5%) cover calc(22% + var(--i, 0) * 2.5%);
+    }
+    .reveal-rule {
+      transform-origin: left;
+      animation: reveal-rule linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 25%;
+    }
+
+    /* C. the banknotes swing up from below into the reading plane */
+    .note-scene {
+      perspective: 1600px;
+    }
+    .note-stage {
+      animation: note-enter cubic-bezier(.25, .6, .4, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+@keyframes section-arrive {
+  from { opacity: 1; translate: 0 min(3vh, 24px); }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes hero-exit {
+  to {
+    transform: translateY(-14vh) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Keep the fixed layer inside the content gutters once the curtain rises. */
+.capital-flow {
+  --rail: clamp(1.25rem, 5vw, 5rem);
+  mask-image:
+    linear-gradient(black calc(var(--curtain, 100%) - var(--blend, 0px)), transparent var(--curtain, 100%)),
+    linear-gradient(to right, black calc(var(--rail) * 0.7), transparent var(--rail),
+      transparent calc(100% - var(--rail)), black calc(100% - var(--rail) * 0.7));
+}
+
+/* On small screens keep just the metallic rims, driven by native scroll progress. */
+@media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) {
+    #home::before, #home::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      width: min(29vw, 155px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid #ffe3a3;
+      background:
+        radial-gradient(closest-side, #54310f 79%, #eabb6e 81%, #6b4117 84%, transparent 86%),
+        conic-gradient(#613918, #f8d38d, #86501b, #ffde96, #613918);
+      box-shadow: inset 0 0 6px #663600, 0 0 16px #d98f331f;
+      animation: coin-drift ease-in-out both;
+      animation-timeline: scroll(root);
+    }
+    #home::before { left: 0; top: 36svh; --edge-x: -87%; --travel: 17svh; }
+    #home::after { right: 0; top: 58svh; --edge-x: 87%; --travel: -19svh; }
+  }
+}
+
+@keyframes coin-drift {
+  0%, 3% { opacity: 0; transform: translate(var(--edge-x), 0) rotate(-30deg); }
+  11%, 92% { opacity: .65; }
+  27%, 75% { transform: translate(var(--edge-x), var(--travel)) rotate(38deg); }
+  51%, 100% { transform: translate(var(--edge-x), calc(-1 * var(--travel))) rotate(-30deg); }
+  100% { opacity: .28; }
+}
+
+@keyframes hero-dim {
+  to {
+    opacity: 0.7;
+  }
+}
+
+@keyframes reveal-word {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes reveal-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes note-enter {
+  from {
+    transform: translateY(6vh) rotateX(9deg) scale(0.94);
+  }
+}
+
+/* ---------- Members: portrait member notes ---------- */
+
+.note-stage.member-stage {
+  --note-w: min(340px, 74vw);
+  --note-ratio: 0.64;
+}
+
+.member-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: var(--note-ratio);
+  padding: 9% 8% 7%;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    var(--rosette) no-repeat 50% 30% / 150% auto,
+    repeating-linear-gradient(115deg, rgb(182 138 74 / 0.045) 0 1px, transparent 1px 5px),
+    radial-gradient(130% 90% at 50% 0%, #1d1a14, #0e0f0e 65%);
+  box-shadow:
+    0 0 0 1px rgb(182 138 74 / 0.5),
+    0 40px 70px -30px rgb(0 0 0 / 0.9),
+    0 12px 24px -12px rgb(0 0 0 / 0.7);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-front .member-note {
+  transform: rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+}
+
+/* metallic reflection sweeps across the front note on hover */
+.member-note::after {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 236 200 / 0.1) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-front .member-note:hover::after {
+  background-position: 0 0;
+}
+
+.member-portrait {
+  position: relative;
+  z-index: 1;
+  width: 74%;
+  aspect-ratio: 1 / 1.1;
+  margin: 7% auto 0;
+  border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px; /* arched window, like a note's portrait cartouche */
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(182 138 74 / 0.6),
+    0 0 0 5px #0e0f0e,
+    0 0 0 6px rgb(182 138 74 / 0.25);
+}
+
+.member-portrait img {
+  object-fit: cover;
+  pointer-events: none;
+  filter: sepia(0.15) saturate(0.9) contrast(1.04);
+}
+
+.member-name {
+  position: relative;
+  z-index: 1;
+  margin-top: 8%;
+  text-align: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.2rem, 1.6vw + 0.6rem, 1.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #f5f0e7;
+  text-wrap: balance;
+}
+
+.member-role {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.6em;
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgb(231 197 141 / 0.85);
+  text-wrap: balance;
+}
+
+.member-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ---------- Our impact ---------- */
+
+.impact-stat {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgb(182 138 74 / 0.35);
+  padding-top: 1.5rem;
+}
+
+.impact-figure {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.5rem, 6.4vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #e7c58d;
+  white-space: nowrap;
+  /* a faint engraved edge rather than a glow */
+  text-shadow: 0 1px 0 rgb(255 243 220 / 0.18), 0 -1px 0 rgb(0 0 0 / 0.6);
+}
+
+.impact-suffix {
+  margin-left: 0.04em;
+  font-size: 0.6em;
+  color: #b68a4a;
+}
+
+.count-up {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.count-up-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.count-up-strip {
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.count-up-strip > span {
+  height: 1em;
+  line-height: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-up-strip {
+    transition: none;
+  }
+}
+
+/* ---------- Campus photographs: faint architecture behind sections ---------- */
+
+.campus-bg {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  mix-blend-mode: screen; /* pre-graded on black, so only the architecture lights up */
+}
+
+.campus-orion {
+  inset: 8% -5% -10%;
+  background-image: url("/images/campus/orion.jpg");
+  background-position: 50% 60%;
+  opacity: 0.13;
+  mask-image: radial-gradient(ellipse 55% 60% at 70% 60%, #000 25%, transparent 75%);
+}
+
+.campus-library {
+  top: 0;
+  right: 0;
+  width: min(62vw, 1000px);
+  height: 34rem;
+  background-image: url("/images/campus/central-library.jpg");
+  background-position: 50% 40%;
+  opacity: 0.11;
+  mask-image: radial-gradient(ellipse 60% 65% at 60% 40%, #000 20%, transparent 75%);
+}
+
+.campus-capstone {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(46rem, 90vh);
+  background-image: url("/images/campus/capstone.jpg");
+  background-position: 40% 45%;
+  opacity: 0.12;
+  mask-image: radial-gradient(ellipse 65% 60% at 65% 30%, #000 20%, transparent 78%);
+}
+
+.campus-about {
+  bottom: 0;
+  left: 0;
+  width: min(58vw, 900px);
+  height: 30rem;
+  background-image: url("/images/campus/capstone.jpg");
+  background-position: 30% 55%;
+  opacity: 0.1;
+  mask-image: radial-gradient(ellipse 60% 60% at 40% 60%, #000 20%, transparent 75%);
+}
+
+.campus-contact {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(70vw, 1100px);
+  background-image: url("/images/campus/orion.jpg");
+  background-position: 50% 50%;
+  opacity: 0.09;
+  mask-image: radial-gradient(ellipse 60% 70% at 65% 55%, #000 20%, transparent 75%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the buildings drift a little slower than the page, so they read as far away */
+    .campus-bg {
+      animation: campus-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes campus-drift {
+  from {
+    transform: translateY(-6%) scale(1.06);
+  }
+  to {
+    transform: translateY(6%) scale(1.06);
+  }
+}
+
+
+/* === PREMIUM GOLD SELECTION & TYPOGRAPHY POLISH === */
+::selection {
+  background: #e9c479;
+  color: #090806;
+  text-shadow: none;
+}
+::-moz-selection {
+  background: #e9c479;
+  color: #090806;
+  text-shadow: none;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+.text-champagne {
+  text-shadow: 0 0 28px rgba(233, 196, 121, 0.22);
+}
+
+/* === SUKUNA HARDWARE CURSOR & GPU SPARKLE POOL (DESKTOP ONLY) === */
+@media (pointer: fine), (any-pointer: fine) {
+  html:not(#_s1):not(#_s2):not(#_s3),
+  html:not(#_s1):not(#_s2):not(#_s3) body,
+  html:not(#_s1):not(#_s2):not(#_s3) body *,
+  html:not(#_s1):not(#_s2):not(#_s3) body *::before,
+  html:not(#_s1):not(#_s2):not(#_s3) body *::after {
+    cursor: url("/cursors/sukuna/arrow-40.png?v=4") 6 4, auto !important;
+  }
+
+  html:not(#_s1):not(#_s2):not(#_s3) body a,
+  html:not(#_s1):not(#_s2):not(#_s3) body a *,
+  html:not(#_s1):not(#_s2):not(#_s3) body button,
+  html:not(#_s1):not(#_s2):not(#_s3) body button *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="button"],
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="button"] *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="link"],
+  html:not(#_s1):not(#_s2):not(#_s3) body [role="link"] *,
+  html:not(#_s1):not(#_s2):not(#_s3) body select,
+  html:not(#_s1):not(#_s2):not(#_s3) body label,
+  html:not(#_s1):not(#_s2):not(#_s3) body summary,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-pointer,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-pointer *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .solar-object,
+  html:not(#_s1):not(#_s2):not(#_s3) body .solar-object *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .speaker-face button,
+  html:not(#_s1):not(#_s2):not(#_s3) body .speaker-face button *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .site-toggle,
+  html:not(#_s1):not(#_s2):not(#_s3) body .site-toggle *,
+  html:not(#_s1):not(#_s2):not(#_s3) body [data-dragging]:not([data-dragging="false"]),
+  html:not(#_s1):not(#_s2):not(#_s3) body [data-dragging]:not([data-dragging="false"]) *,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-grabbing,
+  html:not(#_s1):not(#_s2):not(#_s3) body .cursor-grabbing * {
+    cursor: url("/cursors/sukuna/hand-42.png?v=4") 11 10, pointer !important;
+  }
+
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="text"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="email"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="search"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="tel"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="password"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="url"],
+  html:not(#_s1):not(#_s2):not(#_s3) body input[type="number"],
+  html:not(#_s1):not(#_s2):not(#_s3) body textarea,
+  html:not(#_s1):not(#_s2):not(#_s3) body [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.sukuna-sparks-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2147483640;
+  contain: strict;
+}
+.sukuna-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.sukuna-spark-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background-image: none;
+}
+.sukuna-spark-star {
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  background-image: none;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+.sukuna-spark-flame {
+  width: 16px;
+  height: 3.5px;
+  margin-left: -8px;
+  margin-top: -1.75px;
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, #ff3b3b 0%, #ff7a33 55%, #ffd166 100%);
+}
+
+@media (pointer: coarse) and (any-pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sukuna-sparks-layer {
+    display: none !important;
+  }
+}
