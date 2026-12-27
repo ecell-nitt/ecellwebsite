@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
 export interface MemberItem {
@@ -21,14 +21,17 @@ export interface MembersCarouselProps {
 }
 
 export function MembersCarousel({ members = [], label }: MembersCarouselProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const gridTopRef = useRef<HTMLDivElement | null>(null);
+
   const normalized = useMemo(
     () =>
-      members.map((m, idx) => ({
-        key: String(m.id ?? `${m.name}-${idx}`),
-        name: m.name,
-        role: m.role ?? "Member",
-        team: m.team ?? m.department ?? label ?? "Core",
-        image: m.image ?? m.photo ?? m.avatar ?? m.img ?? "/icons/icon-192.png",
+      (Array.isArray(members) ? members : []).map((m, idx) => ({
+        key: String(m?.id ?? `${m?.name ?? "member"}-${idx}`),
+        name: m?.name ?? "Member",
+        role: m?.role ?? "Member",
+        team: m?.team ?? m?.department ?? label ?? "Core",
+        image: m?.image ?? m?.photo ?? m?.avatar ?? m?.img ?? "/icons/icon-192.png",
       })),
     [members, label]
   );
@@ -44,13 +47,32 @@ export function MembersCarousel({ members = [], label }: MembersCarouselProps) {
     [normalized, activeTeam]
   );
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      if (!sectionRef.current) return;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const jumpToTeam = (team: string) => {
     setActiveTeam(team);
-    document.getElementById("members-grid-top")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    requestAnimationFrame(() => {
+      const target = gridTopRef.current;
+      if (target && typeof target.getBoundingClientRect === "function") {
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
   };
 
   return (
-    <section id="members" className="w-full max-w-full overflow-x-clip px-4 py-14 sm:px-6 lg:px-8">
+    <section
+      ref={sectionRef}
+      id="members"
+      className="w-full max-w-full overflow-x-clip px-4 py-14 sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-6xl">
         {label && (
           <h3 className="mb-4 text-lg font-semibold tracking-tight text-white sm:text-xl">
@@ -76,7 +98,7 @@ export function MembersCarousel({ members = [], label }: MembersCarouselProps) {
           })}
         </div>
 
-        <div id="members-grid-top" className="scroll-mt-28" />
+        <div ref={gridTopRef} id="members-grid-top" className="scroll-mt-28" />
 
         <div
           key={activeTeam}
