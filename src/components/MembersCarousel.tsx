@@ -4,20 +4,44 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 
 export interface MemberItem {
-  id: string;
+  id?: string | number;
   name: string;
-  role: string;
-  team: string;
-  image: string;
+  role?: string;
+  team?: string;
+  department?: string;
+  image?: string;
+  photo?: string;
+  avatar?: string;
+  img?: string;
 }
 
-export function MembersSection({ members }: { members: MemberItem[] }) {
-  const teams = useMemo(() => ["All", ...Array.from(new Set(members.map((m) => m.team)))], [members]);
+export interface MembersCarouselProps {
+  members?: MemberItem[];
+  label?: string;
+}
+
+export function MembersCarousel({ members = [], label }: MembersCarouselProps) {
+  const normalized = useMemo(
+    () =>
+      members.map((m, idx) => ({
+        key: String(m.id ?? `${m.name}-${idx}`),
+        name: m.name,
+        role: m.role ?? "Member",
+        team: m.team ?? m.department ?? label ?? "Core",
+        image: m.image ?? m.photo ?? m.avatar ?? m.img ?? "/icons/icon-192.png",
+      })),
+    [members, label]
+  );
+
+  const teams = useMemo(
+    () => ["All", ...Array.from(new Set(normalized.map((m) => m.team)))],
+    [normalized]
+  );
   const [activeTeam, setActiveTeam] = useState("All");
 
   const visibleMembers = useMemo(
-    () => (activeTeam === "All" ? members : members.filter((m) => m.team === activeTeam)),
-    [members, activeTeam]
+    () => (activeTeam === "All" ? normalized : normalized.filter((m) => m.team === activeTeam)),
+    [normalized, activeTeam]
   );
 
   const jumpToTeam = (team: string) => {
@@ -28,6 +52,12 @@ export function MembersSection({ members }: { members: MemberItem[] }) {
   return (
     <section id="members" className="w-full max-w-full overflow-x-clip px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
+        {label && (
+          <h3 className="mb-4 text-lg font-semibold tracking-tight text-white sm:text-xl">
+            {label}
+          </h3>
+        )}
+
         <div className="sticky top-16 z-20 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-zinc-950/85 px-4 py-2.5 backdrop-blur-md sm:mx-0 sm:flex-wrap sm:overflow-visible sm:rounded-xl sm:border sm:border-white/10 sm:px-3">
           {teams.map((team) => {
             const active = activeTeam === team;
@@ -54,7 +84,7 @@ export function MembersSection({ members }: { members: MemberItem[] }) {
         >
           {visibleMembers.map((member, idx) => (
             <div
-              key={member.id}
+              key={member.key}
               className="group min-w-0 overflow-hidden rounded-xl border border-white/10 bg-zinc-900/70 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-0.5"
             >
               <div className="relative aspect-square w-full overflow-hidden bg-zinc-800">
@@ -78,3 +108,6 @@ export function MembersSection({ members }: { members: MemberItem[] }) {
     </section>
   );
 }
+
+export const MembersSection = MembersCarousel;
+export default MembersCarousel;
