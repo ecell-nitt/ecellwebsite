@@ -1,4 +1,4 @@
-import { advanceCard, swipeStep } from "./swipe";
+﻿import { advanceCard, swipeStep } from "./swipe";
 
 // Banknote carousel motion: one continuous position driven by a spring in requestAnimationFrame,
 // written straight to the DOM so dragging and settling never wait on React renders.
@@ -22,7 +22,7 @@ export const rosette = (() => {
   ring(70, 8, 12, 14);
   ring(44, 6, 9, 10);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><g fill="none" stroke="#b68a4a" stroke-opacity=".22" stroke-width=".3">${rings.join("")}</g></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  return 'url("/images/rosette.svg")';
 })();
 
 // spread: how far each neighbour sits from the centre, in % of a note's width

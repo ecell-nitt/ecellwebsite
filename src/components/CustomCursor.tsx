@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const POOL_SIZE = 32;
+const POOL_SIZE = 18;
 const GOLD_DOTS = ["#fff9e6", "#f5cd84", "#ffe39c", "#ffd470"];
 const LOCK_ID = "sukuna-cursor-lock";
 

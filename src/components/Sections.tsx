@@ -1,4 +1,4 @@
-﻿export { default as Initiatives } from "./initiatives/Initiatives";
+export { default as Initiatives } from "./initiatives/Initiatives";
 import MembersCarousel from "@/components/MembersCarousel";
 import { words } from "@/components/reveal";
 import { contact, managers, coreMembers, coordinators } from "@/content/ecell";
@@ -35,7 +35,7 @@ export function Members() {
 }
 
 export function Contact() {
-  const link = "text-ivory/85 underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-champagne hover:decoration-champagne";
+  const link = "text-ivory underline decoration-champagne/40 underline-offset-4 transition-colors hover:text-champagne hover:decoration-champagne";
   return (
     <footer id="contact" aria-labelledby="contact-title" className={`${gutter} relative isolate scroll-mt-8 overflow-clip border-t border-ivory/10 bg-ink-soft py-[clamp(4rem,8vw,6rem)]`}>
       {/* Orion building, NIT Trichy */}
@@ -46,23 +46,23 @@ export function Contact() {
       <h2 id="contact-title" className="sr-only">
         Contact
       </h2>
-      <div className="mt-10 grid grid-cols-1 gap-8 text-[0.95rem] leading-[1.7] text-ivory/68 sm:grid-cols-2 lg:grid-cols-4 sm:gap-10">
+      <div className="mt-10 grid grid-cols-1 gap-8 text-[0.95rem] leading-[1.7] text-ivory/90 sm:grid-cols-2 lg:grid-cols-4 sm:gap-10">
         <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">President</p>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-champagne">President</p>
           <p className="mt-2 font-display text-2xl font-semibold text-ivory">{contact.president.name}</p>
           <a className={`${link} mt-1 inline-block py-1`} href={`tel:${contact.president.phone.replaceAll(" ", "")}`}>{contact.president.phone}</a>
         </div>
         <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">Treasurer</p>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-champagne">Treasurer</p>
           <p className="mt-2 font-display text-2xl font-semibold text-ivory">{contact.treasurer.name}</p>
           <a className={`${link} mt-1 inline-block py-1`} href={`tel:${contact.treasurer.phone.replaceAll(" ", "")}`}>{contact.treasurer.phone}</a>
         </div>
         <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">Address</p>
-          <address className="mt-2 max-w-[22rem] not-italic">{contact.address}</address>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-champagne">Address</p>
+          <address className="mt-2 max-w-[22rem] not-italic text-ivory/85">{contact.address}</address>
         </div>
         <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-gold">Follow</p>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-champagne">Follow</p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
             {contact.socials.map((s) => (
               <li key={s.label}>

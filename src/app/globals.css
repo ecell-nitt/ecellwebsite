@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
   --background: #080909;
@@ -11,10 +11,10 @@
   --color-ink: #080909;
   --color-ink-soft: #101110;
   --color-ivory: #f5f0e7;
-  --color-champagne: #e7c58d;
+  --color-champagne: #f0d29e;
   --color-antique: #b68a4a;
   --color-bronze: #79552d;
-  --color-neutral-gold: #aaa69e;
+  --color-neutral-gold: #c7c2b6;
   --font-sans: var(--font-manrope);
   --font-display: var(--font-space-grotesk);
 }
@@ -141,7 +141,7 @@ h3 {
 }
 
 .note-stage.is-dragging {
-  cursor: inheritbing;
+  cursor: grabbing;
 }
 
 @media (max-width: 767px) {
@@ -538,7 +538,7 @@ h3 {
 }
 
 @keyframes section-arrive {
-  from { opacity: .25; translate: 0 min(3vh, 24px); }
+  from { opacity: 1; translate: 0 min(3vh, 24px); }
   to { opacity: 1; translate: none; }
 }
 

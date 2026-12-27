@@ -31,17 +31,27 @@ export default function Hero() {
       if (!cancelled) setFallback(true);
     });
     // the tower drifts against the pointer, a few px, so it reads as a far-off layer behind the coins
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || window.scrollY > window.innerHeight) return;
-      titleRef.current?.style.setProperty("--light", (e.clientX / window.innerWidth * 90 + 5) + "%");
+    let rafId = 0;
+    let lastPointer: PointerEvent | null = null;
+    const flushPointer = () => {
+      rafId = 0;
+      const e = lastPointer;
+      if (!e || window.scrollY > window.innerHeight) return;
+      titleRef.current?.style.setProperty("--light", `${(e.clientX / window.innerWidth) * 90 + 5}%`);
       const t = towerRef.current;
       if (!t) return;
       t.style.setProperty("--tower-x", `${(e.clientX / window.innerWidth - 0.5) * -18}px`);
       t.style.setProperty("--tower-y", `${(e.clientY / window.innerHeight - 0.5) * -10}px`);
     };
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || window.scrollY > window.innerHeight) return;
+      lastPointer = e;
+      if (!rafId) rafId = requestAnimationFrame(flushPointer);
+    };
     if (!reducedMotion) window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
       entrance?.close(false);
       dispose?.();
       window.removeEventListener("pointermove", onPointer);

@@ -12,11 +12,9 @@
   background: var(--background);
   color: var(--color-ivory);
 }
-.about-grid::before {
-  content: "";
+.about-clouds {
   position: absolute;
   inset: 0;
-  background: url(/images/rise-clouds.webp) center/cover;
   opacity: .14;
   filter: saturate(.52);
   mask-image: linear-gradient(transparent,black 24% 76%,transparent);
