@@ -96,11 +96,11 @@ export default function Hero() {
             </h1>
             <p
               aria-hidden
-              className="hero-rise mt-[clamp(0.75rem,1.4vw,1.25rem)] font-display text-[clamp(1rem,2.1vw,1.9rem)] font-semibold uppercase tracking-[0.42em] text-champagne [animation-delay:350ms]"
+              className="hero-rise hero-subtitle mt-[clamp(1.1rem,2.2vw,2rem)] font-display text-[clamp(0.86rem,1.4vw,1.32rem)] font-semibold uppercase tracking-[0.32em] text-champagne [animation-delay:350ms]"
             >
               NIT Trichy
             </p>
-            <p className="hero-rise mt-[clamp(1rem,2vw,1.75rem)] max-w-[22ch] font-display text-[clamp(1.35rem,2.6vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.02em] text-ivory/80 [animation-delay:500ms]">
+            <p className="hero-rise hero-tagline mt-[clamp(1rem,1.9vw,1.65rem)] max-w-[28ch] font-display text-[clamp(1.05rem,1.95vw,1.75rem)] font-medium leading-[1.32] tracking-[-0.015em] text-ivory/80 [animation-delay:500ms]">
               Fostering Entrepreneurship, Empowering Students.
             </p>
           </div>

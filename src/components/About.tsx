@@ -21,20 +21,38 @@ function Medallion() {
 export default function About() {
   return (
     <section id="about" className="about-curtain about-grid" aria-labelledby="about-title">
-      {["About E-Cell", "Our Mission", "Our Focus", "Our Vision"].map((title,i) => (
+      {["About E-Cell", "Our Mission", "Our Focus", "Our Vision"].map((title, i) => (
         <div className="about-region" key={title}>
-          <div>
-            <h2 id={i === 0 ? "about-title" : undefined} className="font-display">{title}</h2>
+          <div className="about-copy">
+            <h2 id={i === 0 ? "about-title" : undefined} className="about-heading font-display">
+              {title}
+            </h2>
             {i === 2 ? (
               <ul>
-                {about.focus.map((item,j) => (
-                  <li key={item}>
-                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={icons[j]} /></svg>
-                    {item}
-                  </li>
-                ))}
+                {about.focus.map((item, j) => {
+                  const sep = item.indexOf(": ");
+                  return (
+                    <li key={item}>
+                      <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={icons[j]} />
+                      </svg>
+                      <span>
+                        {sep > 0 ? (
+                          <>
+                            <strong>{item.slice(0, sep + 1)}</strong>
+                            {item.slice(sep + 1)}
+                          </>
+                        ) : (
+                          item
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
-            ) : <p>{[about.introduction, about.mission, null, about.vision][i]}</p>}
+            ) : (
+              <p>{[about.introduction, about.mission, null, about.vision][i]}</p>
+            )}
           </div>
         </div>
       ))}

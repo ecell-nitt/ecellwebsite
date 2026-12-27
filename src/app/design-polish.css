@@ -422,3 +422,54 @@ footer a[href^="mailto:"]:hover {
     border: 1px solid rgba(235, 201, 127, 0.32);
   }
 }
+
+/* === hero-about-final-polish === */
+#hero .hero-wordmark {
+  line-height: 0.9 !important;
+}
+#hero .hero-subtitle {
+  display: block;
+  margin-top: clamp(1.25rem, 2.3vw, 2.1rem) !important;
+  font-size: clamp(0.92rem, 1.4vw, 1.32rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.36em !important;
+  line-height: 1.4 !important;
+  color: var(--color-champagne);
+}
+#hero .hero-tagline {
+  margin-top: clamp(1.05rem, 1.9vw, 1.65rem) !important;
+  max-width: 28ch !important;
+  font-size: clamp(1.15rem, 1.9vw, 1.72rem) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.015em !important;
+}
+
+@media (max-width: 767px) {
+  #hero .hero-wordmark {
+    line-height: 0.95 !important;
+  }
+  #hero .hero-subtitle {
+    margin-top: clamp(1rem, 4vw, 1.45rem) !important;
+    font-size: clamp(0.84rem, 3.6vw, 1.02rem) !important;
+    letter-spacing: 0.28em !important;
+    line-height: 1.45 !important;
+  }
+  #hero .hero-tagline {
+    margin-top: clamp(0.9rem, 3.5vw, 1.3rem) !important;
+    max-width: 28ch !important;
+    font-size: clamp(0.98rem, 4.1vw, 1.2rem) !important;
+    line-height: 1.42 !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #hero .hero-subtitle {
+    margin-top: 0.75rem !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.26em !important;
+  }
+  #hero .hero-tagline {
+    margin-top: 0.65rem !important;
+    font-size: clamp(0.92rem, 3.8svh, 1.18rem) !important;
+  }
+}

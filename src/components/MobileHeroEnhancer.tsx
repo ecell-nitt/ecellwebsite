@@ -38,7 +38,7 @@ export default function MobileHeroEnhancer() {
         <span>50+ STARTUPS</span>
       </div>
       <div class="mhe-actions">
-        <a href="#initiatives" class="mhe-btn-primary">Explore Initiatives</a>
+        <a href="#events" class="mhe-btn-primary">Explore Initiatives</a>
         <a href="#members" class="mhe-btn-ghost">Meet the Team</a>
       </div>
     `;
