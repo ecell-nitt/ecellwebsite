@@ -1,130 +1,80 @@
-"use client";
+﻿"use client";
 
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { createNoteCarousel, rosette, slotStyle } from "@/components/noteCarousel";
-import type { TeamMember } from "@/content/ecell";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const SPREAD = 80; // portrait notes are narrow, so neighbours sit further out than the initiative notes
-
-const CORE_ORDER = ["bavin", "tejas", "hem", "kaif", "tulsi"];
-
-function getCoreRank(name: string): number {
-  const s = name.trim().toLowerCase();
-  for (let i = 0; i < CORE_ORDER.length; i++) {
-    if (new RegExp(`\\b${CORE_ORDER[i]}\\b`, "i").test(s)) return i;
-  }
-  return 999;
+export interface MemberItem {
+  id: string;
+  name: string;
+  role: string;
+  team: string;
+  image: string;
 }
 
-// same motion engine as the initiatives carousel; portrait "member notes" instead of landscape banknotes
-export default function MembersCarousel({ members, label }: { members: TeamMember[]; label: string }) {
-  const sortedMembers = useMemo(() => {
-    const isCore =
-      /\bcore\b/i.test(label) ||
-      members.filter((m) => getCoreRank(m.name) < 999).length >= 3;
+export function MembersSection({ members }: { members: MemberItem[] }) {
+  const teams = useMemo(() => ["All", ...Array.from(new Set(members.map((m) => m.team)))], [members]);
+  const [activeTeam, setActiveTeam] = useState("All");
 
-    const list = [...members];
-    if (isCore) {
-      list.sort((a, b) => {
-        const ra = getCoreRank(a.name);
-        const rb = getCoreRank(b.name);
-        if (ra !== rb) return ra - rb;
-        return a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true });
-      });
-    } else {
-      list.sort((a, b) =>
-        a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true })
-      );
-    }
-    return list;
-  }, [members, label]);
+  const visibleMembers = useMemo(
+    () => (activeTeam === "All" ? members : members.filter((m) => m.team === activeTeam)),
+    [members, activeTeam]
+  );
 
-  const N = sortedMembers.length;
-  const wrap = (o: number) => ((((o + N / 2) % N) + N) % N) - N / 2;
-  const [{ active, bounded }, setPosition] = useState({ active: 0, bounded: false });
-  const stage = useRef<HTMLDivElement>(null);
-  const ctrl = useRef<ReturnType<typeof createNoteCarousel>>(null);
-
-  useEffect(() => {
-    const c = createNoteCarousel(stage.current!, {
-      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      onChange: (active, bounded) => setPosition({ active, bounded }),
-      spread: SPREAD,
-    });
-    ctrl.current = c;
-    return c.dispose;
-  }, []);
+  const jumpToTeam = (team: string) => {
+    setActiveTeam(team);
+    document.getElementById("members-grid-top")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
   return (
-    <div className="note-scene mt-[clamp(1.5rem,4vw,3rem)]">
-      <div
-        ref={stage}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={label}
-        tabIndex={0}
-        className="note-stage member-stage relative touch-pan-y select-none outline-none focus-visible:ring-1 focus-visible:ring-champagne/60"
-        style={{ "--rosette": rosette } as CSSProperties}
-      >
-        <div aria-hidden className="note-floor" />
-        {sortedMembers.map((m, i) => {
-          const o = wrap(i);
-          const st = slotStyle(o, SPREAD);
-          return (
-            <div
-              key={m.name}
-              data-offset={o}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${N}: ${m.name}, ${m.role}`}
-              aria-hidden={o !== 0}
-              className={`note-slot ${o === 0 ? "is-front" : ""}`}
-              style={{ transform: st.transform, opacity: st.opacity, zIndex: st.zIndex }}
-            >
-              <article className="member-note">
-                <p className="note-microprint" aria-hidden>
-                  {"E-CELL NIT TRICHY · BACKED BY IDEAS · ".repeat(4)}
-                </p>
-                <div className="flex items-start justify-between gap-3">
-                  <p className="note-issuer">E-Cell · NIT Trichy</p>
-                  <span className="note-denom" aria-hidden>
-                    {pad(i + 1)}
-                  </span>
-                </div>
-                <div className="member-portrait">
-                  <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes="260px" draggable={false} />
-                </div>
-                <h4 className="member-name">{m.name}</h4>
-                <p className="member-role">{m.role}</p>
-                <div className="member-foot">
-                  <p className="note-serial" aria-hidden>
-                    EC · TEAM · {pad(i + 1)}
-                  </p>
-                  <span className="note-seal" aria-hidden>
-                    ₹
-                  </span>
-                </div>
-                <span aria-hidden className="note-shade" style={{ opacity: st.shade }} />
-              </article>
-            </div>
-          );
-        })}
-      </div>
+    <section id="members" className="w-full max-w-full overflow-x-clip px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="sticky top-16 z-20 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-zinc-950/85 px-4 py-2.5 backdrop-blur-md sm:mx-0 sm:flex-wrap sm:overflow-visible sm:rounded-xl sm:border sm:border-white/10 sm:px-3">
+          {teams.map((team) => {
+            const active = activeTeam === team;
+            return (
+              <button
+                key={team}
+                type="button"
+                onClick={() => jumpToTeam(team)}
+                className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm ${
+                  active ? "bg-amber-400 text-zinc-950" : "bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {team}
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex items-center justify-center gap-6">
-        <button type="button" disabled={bounded && active === 0} onClick={() => ctrl.current?.step(-1)} aria-label="Previous member" className="note-arrow">
-          ←
-        </button>
-        <p aria-live="polite" className="min-w-[5.5rem] text-center text-[0.8rem] font-medium tracking-[0.24em] text-ivory/70 tabular-nums">
-          <span className="text-champagne">{pad(active + 1)}</span> / {pad(N)}
-          <span className="sr-only">: {sortedMembers[active].name}, {sortedMembers[active].role}</span>
-        </p>
-        <button type="button" disabled={bounded && active === N - 1} onClick={() => ctrl.current?.step(1)} aria-label="Next member" className="note-arrow">
-          →
-        </button>
+        <div id="members-grid-top" className="scroll-mt-28" />
+
+        <div
+          key={activeTeam}
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 motion-safe:animate-[fadeIn_180ms_ease-out]"
+        >
+          {visibleMembers.map((member, idx) => (
+            <div
+              key={member.id}
+              className="group min-w-0 overflow-hidden rounded-xl border border-white/10 bg-zinc-900/70 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-0.5"
+            >
+              <div className="relative aspect-square w-full overflow-hidden bg-zinc-800">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
+                  loading={idx < 4 ? "eager" : "lazy"}
+                  className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="min-w-0 p-3 sm:p-4">
+                <p className="truncate text-sm font-semibold text-white sm:text-base">{member.name}</p>
+                <p className="truncate text-xs text-zinc-400 sm:text-sm">{member.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
