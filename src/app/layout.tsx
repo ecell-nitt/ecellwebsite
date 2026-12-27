@@ -1,3 +1,5 @@
+﻿import { ObserverGuard } from "@/components/ObserverGuard";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import MobileHeroEnhancer from "../components/MobileHeroEnhancer";
 import ImpactRowLock from "../components/ImpactRowLock";
 import { fontVariables } from "./fonts";
@@ -31,10 +33,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ObserverGuard />
+        <ErrorBoundary>
         <CustomCursor />{children}        
         <ImpactRowLock />
         <MobileHeroEnhancer />
-      </body>
+              </ErrorBoundary>
+</body>
     </html>
   );
 }
+
